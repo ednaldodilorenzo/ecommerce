@@ -1,12 +1,9 @@
 package br.com.d2s.service.customer.listener;
 
 import br.com.d2s.ecommerce.commons.event.CustomerIdentityProvisioned;
-import br.com.d2s.ecommerce.commons.event.CustomerIdentityRegistered;
 import br.com.d2s.ecommerce.commons.event.EcommerceTopic;
 import br.com.d2s.ecommerce.commons.event.EventEnvelope;
-import br.com.d2s.service.customer.model.OutboxEvent;
 import br.com.d2s.service.customer.service.CustomerService;
-import br.com.d2s.service.customer.service.OutboxEventService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;

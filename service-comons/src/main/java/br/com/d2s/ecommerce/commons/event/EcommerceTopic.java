@@ -9,4 +9,7 @@ public class EcommerceTopic {
 
     public static final String CUSTOMER_IDENTITY_REGISTERED =
             "customer.identity.registered";
+
+    public static final String IDENTITY_INVITATION_REQUESTED =
+            "identity.invitation.requested";
 }

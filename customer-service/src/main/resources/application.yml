@@ -18,6 +18,12 @@ spring:
     enabled: true
     change-log: classpath:/db/changelog/db.changelog-master.yaml
     default-schema: public
+  mvc:
+    apiversion:
+      supported: v1
+      default: v1
+      use:
+        path-segment: 0
   kafka:
     bootstrap-servers: kafka:9092
 
@@ -31,6 +37,12 @@ spring:
         enable.idempotence: true
         retry.backoff.ms: 1000
         delivery.timeout.ms: 120000
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8080/realms/ecommerce
+          audiences: customer-service-admin
 eureka:
   client:
     service-url:

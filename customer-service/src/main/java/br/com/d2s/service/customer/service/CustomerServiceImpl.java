@@ -41,6 +41,9 @@ public class CustomerServiceImpl implements CustomerService {
     public void addCustomerProvisionedIdentity(EventEnvelope<CustomerIdentityProvisioned> event) {
         User user =
                 customerDao.findById(event.data().customerId()).orElseThrow(() -> new APIException(APIExceptionType.NOT_FOUND, "CUSTOMER_NOT_FOUND"));
+        if (user.getIdentity() != null && user.getIdentity().equals(event.data().identityId())) {
+            return;
+        }
         user.setIdentity(event.data().identityId());
         var customerIdentityRegistered =
                 new CustomerIdentityRegistered(event.data().identityId());

@@ -15,6 +15,7 @@ import java.util.*;
 public class KeycloakIdentityProvider {
 
     private static final String CUSTOMER_ID_ATTRIBUTE = "customerId";
+    private static final String INVITATION_ID_ATTRIBUTE = "invitation-uuid";
     private final RestClient restClient;
     private final KeyCloakAdminConfig properties;
 
@@ -22,6 +23,36 @@ public class KeycloakIdentityProvider {
         this.restClient = restClientBuilder.baseUrl(properties.baseUrl()).build();
 
         this.properties = properties;
+    }
+
+    public Optional<UUID> findByEmail(String email) {
+        var accessToken = obtainAccessToken();
+        List<KeycloakUserResponse> users =
+                restClient.get().uri(uriBuilder ->
+                        uriBuilder
+                                .path("/admin/realms/{realm}/users")
+                                .queryParam("email", email)
+                                .queryParam("exact", true)
+                                .queryParam("max", 2)
+                                .build(properties.realm()))
+                        .headers(headers ->
+                                headers.setBearerAuth(accessToken))
+                        .retrieve()
+                        .body(new ParameterizedTypeReference<List<KeycloakUserResponse>>() {
+                });
+
+        List<KeycloakUserResponse> exactMatches =
+                Optional.ofNullable(users)
+                        .orElseGet(Collections::emptyList)
+                        .stream()
+                        .filter(user ->
+                                containsCustomerEmail(user, email)).toList();
+
+        if (exactMatches.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(UUID.fromString(exactMatches.getFirst().id()));
     }
 
     public Optional<UUID> findByCustomerId(UUID customerId) {
@@ -52,9 +83,18 @@ public class KeycloakIdentityProvider {
             return false;
         }
 
-        List<String> values = user.attributes().getOrDefault(CUSTOMER_ID_ATTRIBUTE, Collections.emptyList());
+        List<String> values = user
+                .attributes()
+                .getOrDefault(CUSTOMER_ID_ATTRIBUTE, Collections.emptyList());
 
-        return values.stream().filter(Objects::nonNull).anyMatch(customerId.toString()::equals);
+        return values
+                .stream()
+                .filter(Objects::nonNull)
+                .anyMatch(customerId.toString()::equals);
+    }
+
+    private boolean containsCustomerEmail(KeycloakUserResponse user, String email) {
+        return user.email() != null && user.email().equalsIgnoreCase(email);
     }
 
     public UUID createIdentity(UUID customerId, String email, String password, String firstName, String lastName) {
@@ -76,12 +116,44 @@ public class KeycloakIdentityProvider {
         return UUID.fromString(identityId);
     }
 
+    public UUID createIdentity(UUID invitationId, String email) {
+        String accessToken = obtainAccessToken();
+
+        var request = KeycloakCreateUserRequest
+                .builder()
+                .username(email)
+                .email(email)
+                .emailVerified(false)
+                .enabled(true)
+                .attributes(Map.of(INVITATION_ID_ATTRIBUTE, List.of(invitationId.toString())))
+                .build();
+
+        URI location = restClient
+                .post()
+                .uri("/admin/realms/{realm}/users",
+                        properties.realm())
+                .contentType(MediaType.APPLICATION_JSON)
+                .headers(headers ->
+                        headers
+                                .setBearerAuth(accessToken))
+                .body(request)
+                .retrieve()
+                .toBodilessEntity()
+                .getHeaders()
+                .getLocation();
+
+        if (location == null) {
+            throw new IllegalStateException("Keycloak não retornou o identificador da identidade");
+        }
+
+        String path = location.getPath();
+        String identityId = path.substring(path.lastIndexOf('/') + 1);
+
+        return UUID.fromString(identityId);
+    }
+
     private String obtainAccessToken() {
         MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
-        IO.println("Client id:" + properties.clientId());
-        IO.println("Client secret: " + properties.clientSecret());
-        IO.println("Client realm:" + properties.realm());
-
         form.add("grant_type", "client_credentials");
         form.add("client_id", properties.clientId());
         form.add("client_secret", properties.clientSecret());
@@ -99,12 +171,14 @@ public class KeycloakIdentityProvider {
         restClient.put()
                 .uri(uriBuilder -> uriBuilder
                         .path("/admin/realms/{realm}/users/{userId}/execute-actions-email")
-                        .queryParam("lifespan", 3600)
+                        .queryParam("lifespan", 900)
+                        .queryParam("client_id", "customer-service-admin")
+                        .queryParam("redirect_uri", "http://localhost:5173")
                         .build(properties.realm(), identityId)
                 )
                 .headers(headers -> headers.setBearerAuth(obtainAccessToken()))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(List.of("UPDATE_PASSWORD"))
+                .body(List.of("UPDATE_PASSWORD", "VERIFY_EMAIL"))
                 .retrieve()
                 .toBodilessEntity();
     }

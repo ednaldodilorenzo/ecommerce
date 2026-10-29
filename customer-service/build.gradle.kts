@@ -17,7 +17,7 @@ dependencies {
         "org.springframework.boot:spring-boot-starter-data-jpa"
     )
 
-    implementation("org.liquibase:liquibase-core")
+    implementation("org.springframework.boot:spring-boot-starter-liquibase")
 
     implementation(
         "org.springframework.boot:spring-boot-starter-validation"
@@ -37,6 +37,10 @@ dependencies {
 
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
+
+    implementation(
+        "org.springframework.boot:spring-boot-starter-oauth2-resource-server"
+    )
 
     developmentOnly("org.springframework.boot:spring-boot-devtools")
 
