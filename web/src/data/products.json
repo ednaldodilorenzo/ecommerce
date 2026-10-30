@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1",
+    "name": "Studio wireless headphones",
+    "category": "AUDIO",
+    "price": 149,
+    "originalPrice": 189,
+    "color": "#284d40",
+    "kind": "headphones",
+    "badge": "Bestseller"
+  },
+  {
+    "id": "2",
+    "name": "Everyday insulated bottle",
+    "category": "LIFESTYLE",
+    "price": 32,
+    "color": "#e7d8c7",
+    "kind": "bottle",
+    "badge": "New arrival"
+  },
+  {
+    "id": "3",
+    "name": "The daily carry tote",
+    "category": "ACCESSORIES",
+    "price": 48,
+    "color": "#424a40",
+    "kind": "bag"
+  }
+]
