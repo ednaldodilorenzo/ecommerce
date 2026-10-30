@@ -172,8 +172,8 @@ public class KeycloakIdentityProvider {
                 .uri(uriBuilder -> uriBuilder
                         .path("/admin/realms/{realm}/users/{userId}/execute-actions-email")
                         .queryParam("lifespan", 900)
-                        .queryParam("client_id", "customer-service-admin")
-                        .queryParam("redirect_uri", "http://localhost:5173")
+                        .queryParam("client_id", properties.clientId())
+                        .queryParam("redirect_uri", properties.signupRedirectUri())
                         .build(properties.realm(), identityId)
                 )
                 .headers(headers -> headers.setBearerAuth(obtainAccessToken()))

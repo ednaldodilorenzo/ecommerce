@@ -24,5 +24,6 @@ keycloak:
   admin:
     base-url: ${KEYCLOAK_BASE_URL:http://keycloak:8180}
     realm: ${KEYCLOAK_REALM:ecommerce}
-    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:identity-worker}
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:customer-service-admin}
     client-secret: EN2o9JG2TFWL7HCBP3G1dYZQI9djP0Fp
+    signup-redirect-uri: http://localhost:5173/profile
