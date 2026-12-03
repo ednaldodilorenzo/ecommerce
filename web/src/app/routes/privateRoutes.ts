@@ -37,7 +37,7 @@ export const privateRoutes: RouteObject[] = [
             args,
           ),
         lazy: async () => ({
-          Component: (await import("../../pages/ProfilePage")).default,
+          Component: (await import("../../features/profile/ProfilePage")).default,
         }),
         handle: { title: "Profile", access: "private" },
       },

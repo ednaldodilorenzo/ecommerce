@@ -3,6 +3,7 @@ import { env } from "../../config/env";
 import { api } from "../../services/http/api";
 import { ApiError } from "../../services/http/ApiError";
 import { getAuthSnapshot, subscribeAuth } from "../auth/authSession";
+
 export type CustomerProfile = ProfileValues;
 let demoProfile: CustomerProfile | null = null;
 subscribeAuth(() => {
@@ -22,12 +23,21 @@ export async function getProfile(
   const user = getAuthSnapshot().user;
   if (!user) throw new ApiError("Please sign in to continue.", 401);
   if (env.authMode === "demo")
-    return demoProfile ?? { name: user.name, email: user.email, phone: "" };
-  const { data } = await api.get<unknown>("/customer/me", {
-    signal,
-    requireAuth: true,
-  });
-  return parseProfile(data);
+    return demoProfile ?? { name: user.name, email: user.email, cpf: "", phone: "" };
+  try {
+    const { data } = await api.get<CustomerProfile>("/customer/v1/customer/me", {
+      signal,
+      requireAuth: true,
+    });
+    return parseProfile(data);
+  } catch (error: ApiError | unknown) {    
+    if (error instanceof ApiError) {
+      if (error.status === 404) {
+        return { name: user.name, email: user.email, cpf: "", phone: "" };
+      }
+    };
+    throw new ApiError("Failed to fetch profile.", 500);
+  }  
 }
 export async function saveProfile(
   values: CustomerProfile,
@@ -39,7 +49,7 @@ export async function saveProfile(
     demoProfile = { ...values };
     return demoProfile;
   }
-  const { data } = await api.patch<unknown>("/customer/me", values, {
+  const { data } = await api.post<unknown>("/customer/v1/customer/register", values, {
     signal,
     requireAuth: true,
   });

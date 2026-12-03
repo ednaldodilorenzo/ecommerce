@@ -9,8 +9,6 @@ public record PostUserDto(
         @NotBlank(message = "EMAIL_NOT_BLANK")
         String email,
 
-        String password,
-
         @NotBlank(message = "CPF_NOT_BLANK")
         String cpf
 ) {}

@@ -26,4 +26,5 @@ keycloak:
     realm: ${KEYCLOAK_REALM:ecommerce}
     client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:customer-service-admin}
     client-secret: EN2o9JG2TFWL7HCBP3G1dYZQI9djP0Fp
+    signup-client-id: ${KEYCLOAK_SIGNUP_CLIENT_ID:ecommerce-web}
     signup-redirect-uri: http://localhost:5173/profile

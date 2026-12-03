@@ -2,16 +2,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   profileSchema,
   type ProfileValues,
-} from "../features/profile/profileSchema";
+} from "./profileSchema";
 import { useEffect } from "react";
 import { useLoaderData, useFetcher } from "react-router";
 import { useForm } from "react-hook-form";
 import { CheckCircle2, Save } from "lucide-react";
-import { ControlledInput } from "../components/forms/ControlledInput";
-import { Button } from "../components/ui/Button";
-import type { CustomerProfile } from "../features/profile/profileService";
-import type { ProfileActionResult } from "../features/profile/profileRoutes";
-import { env } from "../config/env";
+import { ControlledInput } from "../../components/forms/ControlledInput";
+import { Button } from "../../components/ui/Button";
+import type { CustomerProfile } from "./profileService";
+import type { ProfileActionResult } from "./profileRoutes";
+import { env } from "../../config/env";
 export default function ProfilePage() {
   const profile = useLoaderData() as CustomerProfile;
   const fetcher = useFetcher<ProfileActionResult>();
@@ -41,7 +41,7 @@ export default function ProfilePage() {
       <form
         noValidate
         onSubmit={handleSubmit(async (values) => {
-          await fetcher.submit(values, { method: "post", action: "/profile" });
+          await fetcher.submit(values, { method: "post" });
         })}
       >
         <ControlledInput
@@ -61,12 +61,21 @@ export default function ProfilePage() {
         />
         <ControlledInput
           control={control}
+          name="cpf"
+          id="profile-cpf"
+          label="CPF"
+          type="number"
+          maxLength={11}
+          autoComplete="tel"
+        />
+        <ControlledInput
+          control={control}
           name="phone"
           id="profile-phone"
           label="Phone (optional)"
           type="tel"
           autoComplete="tel"
-        />
+        />        
         <Button
           type="submit"
           disabled={!isDirty}

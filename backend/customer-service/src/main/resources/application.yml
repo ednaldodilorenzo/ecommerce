@@ -26,6 +26,17 @@ spring:
         path-segment: 0
   kafka:
     bootstrap-servers: kafka:9092
+  jpa:
+    properties:
+      hibernate:
+        #generate_statistics: true
+        default_schema: public
+        show_sql: true
+        format_sql: true
+        #highlight_sql: true
+        default_batch_fetch_size: 50
+        jdbc.batch_size: 50
+        order_inserts: true
 
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -41,7 +52,11 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://keycloak:8080/realms/ecommerce
+          # Must equal the token's "iss" claim, i.e. Keycloak's public URL (KC_HOSTNAME).
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8380/realms/ecommerce}
+          # Keys are fetched over the Docker network; setting this also skips discovery,
+          # whose advertised URLs (localhost:8380) are unreachable from this container.
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://keycloak:8080/realms/ecommerce/protocol/openid-connect/certs}
           audiences: customer-service-admin
 eureka:
   client:

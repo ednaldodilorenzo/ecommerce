@@ -132,6 +132,18 @@ export const publicRoutes: RouteObject[] = [
     handle: { title: "Login", access: "public" },
   },
   {
+    id: "register",
+    path: pagePaths.Register,
+    action: async (args: ActionFunctionArgs) =>
+      (await import("../../features/signup/SignupRoutes")).signupAction(
+        args,
+      ),
+    lazy: async () => ({
+      Component: (await import("../../features/signup/SignupPage")).default,
+    }),
+    handle: { title: "Register", access: "public" },
+  },
+  {
     id: "not-found",
     path: "*",
     loader: () => {

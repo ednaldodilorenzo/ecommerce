@@ -7,7 +7,6 @@ x-devtools-env: &devtools-env
 services:
   mailpit:
     image: axllent/mailpit
-    container_name: mailpit
     restart: unless-stopped
     volumes:
       - ./data:/data
@@ -22,7 +21,6 @@ services:
 
   kafka:
     image: apache/kafka:4.1.0
-    container_name: kafka
     hostname: kafka
     ports:
       # Access from your host machine
@@ -105,7 +103,6 @@ services:
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.4.7
-    container_name: ecommerce-keycloak
     command: start-dev
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -210,6 +207,9 @@ services:
       - ./backend/service-comons/src/main:/workspace/service-comons/src/main
     expose:
       - 8082
+    ports:
+      - "8082:8082"
+      - "5005:5005"
     environment:
       <<: *devtools-env
       SERVER_PORT: 8082
@@ -243,6 +243,8 @@ services:
     volumes:
       - ./web:/app
       - /app/node_modules
+    environment:
+      API_PROXY_TARGET: http://api-gateway:8080
     ports:
       - "5173:5173"
 #networks:

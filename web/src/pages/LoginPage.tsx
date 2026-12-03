@@ -62,6 +62,12 @@ export default function LoginPage() {
         <ShoppingBag size={15} />
         Continue browsing without signing in
       </Link>
+      <Link
+        to="/register"
+        className="mt-4 flex items-center gap-2 text-xs text-primary"
+      >
+        Ainda não tem uma conta? Cadastre-se
+      </Link>
     </section>
   );
 }

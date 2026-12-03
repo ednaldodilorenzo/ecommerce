@@ -168,11 +168,12 @@ public class KeycloakIdentityProvider {
     }
 
     public void sendPasswordSetupEmail(UUID identityId) {
+        IO.println(properties.signupRedirectUri());
         restClient.put()
                 .uri(uriBuilder -> uriBuilder
                         .path("/admin/realms/{realm}/users/{userId}/execute-actions-email")
                         .queryParam("lifespan", 900)
-                        .queryParam("client_id", properties.clientId())
+                        .queryParam("client_id", properties.signupClientId())
                         .queryParam("redirect_uri", properties.signupRedirectUri())
                         .build(properties.realm(), identityId)
                 )

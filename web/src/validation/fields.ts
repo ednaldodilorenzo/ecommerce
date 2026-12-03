@@ -5,10 +5,15 @@ export const nameSchema = z
   .min(2, "Enter your full name (2–100 characters).")
   .max(100, "Enter your full name (2–100 characters).");
 export const emailSchema = z
-  .string({ error: "Enter a valid email address." })
+  .string({ error: "Informe um email válido." })
   .trim()
-  .max(254, "Enter a valid email address.")
-  .pipe(z.email("Enter a valid email address."));
+  .max(254, "Informe um email válido.")
+  .pipe(z.email("Informe um email válido."));
+export const cpfSchema = z
+  .string({ error: "CPF inválido." })
+  .trim()
+  .max(11, "CPF inválido.")
+  .regex(/^\d{11}$/, "CPF inválido.");
 export const phoneSchema = z
   .string({ error: "Enter a valid phone number." })
   .trim()

@@ -1,5 +1,6 @@
 export const pagePaths = {
   Login: "/login",
+  Register: "/register",
   Checkout: "/checkout",
   Profile: "/profile",
   Overview: "/",

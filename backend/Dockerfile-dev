@@ -29,4 +29,6 @@ RUN ./gradlew ":${SERVICE}:dependencies" --no-daemon -q > /dev/null
 COPY docker/dev-entrypoint.sh /usr/local/bin/dev-entrypoint.sh
 RUN chmod +x /usr/local/bin/dev-entrypoint.sh
 
+ENV DEBUG_PORT=5005
+
 ENTRYPOINT ["/usr/local/bin/dev-entrypoint.sh"]

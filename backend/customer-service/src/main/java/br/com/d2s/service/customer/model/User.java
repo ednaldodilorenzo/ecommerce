@@ -1,7 +1,9 @@
 package br.com.d2s.service.customer.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.UUID;
@@ -10,9 +12,10 @@ import java.util.UUID;
 @Table(name = "users")
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class User {
     @Id
-    @GeneratedValue
     private UUID id;
 
     @Column(nullable = false)
@@ -28,5 +31,5 @@ public class User {
     private String cpf;
 
     @Transient
-    private UserRegistrationStatus userRegistrationStatus;
+    private UserRegistrationStatus status;
 }

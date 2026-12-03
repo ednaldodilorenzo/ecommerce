@@ -22,7 +22,7 @@ export function AccountMenu() {
         className="flex min-h-11 items-center gap-2 rounded-control border border-line px-3 text-xs text-primary"
       >
         <LogIn size={15} />
-        Sign in
+        Entre ou Cadastre-se
       </Link>
     );
   return (

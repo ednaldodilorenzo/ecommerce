@@ -68,7 +68,7 @@ export function initializeAuth(): Promise<void> {
     await keycloak.init({
       onLoad: "check-sso",
       pkceMethod: "S256",
-      checkLoginIframe: false,
+      checkLoginIframe: false,      
     });
     sync();
   })();

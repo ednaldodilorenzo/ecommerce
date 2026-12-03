@@ -8,7 +8,7 @@ declare module "axios" {
 }
 export function createApiClient(config: CreateAxiosDefaults = {}) {
   const client = axios.create({
-    baseURL: env.apiBaseUrl,
+    baseURL: env.apiBaseUrl || "/api",
     timeout: 15000,
     headers: { Accept: "application/json" },
     ...config,
