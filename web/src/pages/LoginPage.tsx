@@ -3,7 +3,7 @@ import { Link, useLoaderData, useNavigate } from "react-router";
 import { ArrowRight, LockKeyhole, ShoppingBag } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { env } from "../config/env";
-import { signIn } from "../features/auth/authSession";
+import { signIn, signup } from "../features/auth/authSession";
 export default function LoginPage() {
   const { redirectTo } = useLoaderData() as { redirectTo: string };
   const navigate = useNavigate();
@@ -63,7 +63,13 @@ export default function LoginPage() {
         Continue browsing without signing in
       </Link>
       <Link
-        to="/register"
+        onClick={() => {
+          signup().catch(() => {
+            setError("Could not sign up. Please try again.");
+            setPending(false);
+          });
+        }}
+        to={env.authMode === "demo" ? "#" : "/register"}
         className="mt-4 flex items-center gap-2 text-xs text-primary"
       >
         Ainda não tem uma conta? Cadastre-se

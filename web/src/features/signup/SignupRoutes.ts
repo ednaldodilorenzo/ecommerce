@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { startRegistration } from "../auth/authService";
 import { redirect } from "react-router";
-import { SignupSchema, type SignupValues } from "./SignupSchema";
+import { signupSchema, type SignupValues } from "./SignupSchema";
 import { FieldErrors, toFieldErrors } from "../../validation/toFieldErrors";
 
 export type SignupActionResult = {
@@ -15,7 +15,7 @@ export async function signupAction({
   SignupActionResult | Response
 > {
   const formData = await request.formData();
-  const parsed = SignupSchema.safeParse(Object.fromEntries(formData));
+  const parsed = signupSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { ok: false, errors: toFieldErrors<SignupValues>(parsed.error) };
   }

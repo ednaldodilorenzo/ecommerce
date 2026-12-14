@@ -5,14 +5,15 @@ import {
 } from "../../validation/toFieldErrors";
 import type { LoaderFunctionArgs, ActionFunctionArgs } from "react-router";
 import { requireAuth } from "../auth/guards";
-import { getProfile, saveProfile } from "./profileService";
+//import { getProfile, saveProfile } from "./profileService";
+import { customerService } from "../../services";
 export type ProfileActionResult = {
   ok: boolean;
   errors: FieldErrors<ProfileValues>;
 };
 export async function profileLoader({ request }: LoaderFunctionArgs) {
   await requireAuth(request);
-  return getProfile(request.signal);
+  return customerService.getMyProfile(request.signal);
 }
 export async function profileAction({
   request,
@@ -23,6 +24,6 @@ export async function profileAction({
   );
   if (!parsed.success)
     return { ok: false, errors: toFieldErrors<ProfileValues>(parsed.error) };
-  await saveProfile(parsed.data, request.signal);
+  await customerService.saveMyProfile(parsed.data, request.signal);
   return { ok: true, errors: {} };
 }

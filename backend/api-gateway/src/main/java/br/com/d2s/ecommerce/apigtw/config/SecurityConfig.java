@@ -30,6 +30,7 @@ public class SecurityConfig {
                 .authorizeExchange(exchange -> exchange
                         .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .pathMatchers("/api/customer/v1/auth/**").permitAll()
+                        .pathMatchers("/api/catalog/**").permitAll()
                         .pathMatchers("/actuator/health/**").permitAll()
                         .anyExchange().authenticated()
                 )

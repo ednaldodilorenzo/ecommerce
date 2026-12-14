@@ -1,9 +1,50 @@
 server:
   port: 8081
 
+keycloak:
+  admin:
+    base-url: ${KEYCLOAK_BASE_URL:http://keycloak:8080}
+    realm: ${KEYCLOAK_REALM:ecommerce}
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:customer-service-admin}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET:UUAwybO1higVjQJ98uG0doVR9DGg9iFF}
+
 spring:
   application:
     name: catalog-service
+  devtools:
+    restart:
+      enabled: true
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    default-schema: public
+  mvc:
+    apiversion:
+      supported: v1
+      default: v1
+      use:
+        path-segment: 0
+  jpa:
+    properties:
+      hibernate:
+        #generate_statistics: true
+        default_schema: public
+        show_sql: true
+        format_sql: true
+        #highlight_sql: true
+        default_batch_fetch_size: 50
+        jdbc.batch_size: 50
+        order_inserts: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Must equal the token's "iss" claim, i.e. Keycloak's public URL (KC_HOSTNAME).
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8380/realms/ecommerce}
+          # Keys are fetched over the Docker network; setting this also skips discovery,
+          # whose advertised URLs (localhost:8380) are unreachable from this container.
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://keycloak:8080/realms/ecommerce/protocol/openid-connect/certs}
+          audiences: catalog-service-admin
 
 eureka:
   client:

@@ -68,12 +68,13 @@ export function initializeAuth(): Promise<void> {
     await keycloak.init({
       onLoad: "check-sso",
       pkceMethod: "S256",
-      checkLoginIframe: false,      
+      checkLoginIframe: false,
     });
     sync();
   })();
   return initialization;
 }
+
 export function signInDemo() {
   if (env.authMode !== "demo") throw new Error("Demo login is disabled.");
   try {
@@ -81,6 +82,7 @@ export function signInDemo() {
   } catch {}
   publish({ ...demoUser });
 }
+
 export async function signIn(redirectTo: string) {
   if (env.authMode === "demo") {
     signInDemo();
@@ -92,6 +94,19 @@ export async function signIn(redirectTo: string) {
     redirectUri: new URL(redirectTo, window.location.origin).href,
   });
 }
+
+export async function signup(redirectTo: string = "/profile") {
+  if (env.authMode === "demo") {
+    signInDemo();
+    return;
+  }
+  await initializeAuth();
+  if (!keycloak) throw new Error("Authentication is unavailable.");
+  await keycloak.register({
+    redirectUri: new URL(redirectTo, window.location.origin).href,
+  });
+}
+
 export async function signOut() {
   if (env.authMode === "keycloak" && keycloak) {
     publish(null);

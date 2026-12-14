@@ -9,7 +9,8 @@ import { useForm } from "react-hook-form";
 import { CheckCircle2, Save } from "lucide-react";
 import { ControlledInput } from "../../components/forms/ControlledInput";
 import { Button } from "../../components/ui/Button";
-import type { CustomerProfile } from "./profileService";
+//import type { CustomerProfile } from "./profileService";
+import type { CustomerProfile } from "../../model/CustomerProfile";
 import type { ProfileActionResult } from "./profileRoutes";
 import { env } from "../../config/env";
 export default function ProfilePage() {
