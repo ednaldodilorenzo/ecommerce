@@ -11,6 +11,10 @@ keycloak:
 spring:
   application:
     name: catalog-service
+  data:
+    web:
+      pageable:
+        serialization-mode: VIA_DTO
   devtools:
     restart:
       enabled: true
@@ -19,6 +23,8 @@ spring:
     change-log: classpath:/db/changelog/db.changelog-master.yaml
     default-schema: public
   mvc:
+    problemdetails:
+      enabled: true
     apiversion:
       supported: v1
       default: v1

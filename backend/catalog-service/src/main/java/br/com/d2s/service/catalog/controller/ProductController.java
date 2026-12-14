@@ -1,7 +1,9 @@
 package br.com.d2s.service.catalog.controller;
 
+import br.com.d2s.ecommerce.commons.web.ApiResponse;
 import br.com.d2s.service.catalog.dto.ProductDto;
 import br.com.d2s.service.catalog.service.ProductService;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.PathParam;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -20,8 +22,8 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping(value = "/search", version = "v1")
-    public Page<ProductDto.ProductRespDto> get(@PageableDefault Pageable pageable, @ModelAttribute ProductDto.FilterDto filterDto) {
-        return productService.searchProducts(pageable, filterDto);
+    public ApiResponse<Page<ProductDto.ProductRespDto>> get(@PageableDefault Pageable pageable, @ModelAttribute ProductDto.FilterDto filterDto) {
+        return ApiResponse.ok(productService.searchProducts(pageable, filterDto), "Products retrieved " + "successfully");
     }
 
     @GetMapping(value = "/{id}", version = "v1")
@@ -31,7 +33,7 @@ public class ProductController {
 
     @PostMapping(version = "v1")
     @PreAuthorize("hasRole('ADMIN')")
-    public void post(@RequestBody ProductDto.PostProductDto dto) {
+    public void post(@Valid @RequestBody ProductDto.PostProductDto dto) {
 
     }
 }
