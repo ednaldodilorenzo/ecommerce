@@ -12,4 +12,6 @@ public interface ProductService {
     Page<ProductDto.ProductRespDto> searchProducts(Pageable pageable, ProductDto.FilterDto filterDto);
 
     ProductDto.ProductRespDto findById(UUID id);
+
+    void save(ProductDto.PostProductDto dto);
 }

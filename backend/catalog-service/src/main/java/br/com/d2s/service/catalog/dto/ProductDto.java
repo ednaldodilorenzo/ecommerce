@@ -28,7 +28,7 @@ public class ProductDto {
             }
     }
 
-        public record ProductRespDto(){}
+        public record ProductRespDto(UUID id, String name, String description, BigDecimal price) {}
 
         public record FilterDto(String name, List<UUID> categoryIds) {}
 }

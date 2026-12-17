@@ -1,9 +1,12 @@
-package br.com.d2s.service.catalog.infrastructure.exception;
-
+package br.com.d2s.ecommerce.commons.web;
 
 import br.com.d2s.ecommerce.commons.exception.APIException;
 import org.jspecify.annotations.NonNull;
-import org.springframework.http.*;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -14,6 +17,13 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Shared exception handler for all servlet services.
+ * <p>
+ * Not component-scanned: it is registered by {@link CommonsWebAutoConfiguration}.
+ * To add service-specific mappings, extend this class in the service and annotate
+ * the subclass with {@code @RestControllerAdvice}; the shared bean then backs off.
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
@@ -34,6 +44,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, @NonNull HttpHeaders headers, @NonNull HttpStatusCode status, @NonNull WebRequest request) {
 
+        IO.println("Testando essa bagaça");
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "One or more fields failed validation");
         problem.setTitle("Validation Error");
 
@@ -46,4 +57,3 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(status).headers(headers).body(problem);
     }
 }
-
