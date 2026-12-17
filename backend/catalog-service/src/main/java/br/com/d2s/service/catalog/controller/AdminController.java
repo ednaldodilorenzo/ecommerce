@@ -18,7 +18,7 @@ public class AdminController {
     private final ProductService productService;
 
     @PostMapping(value = "/products", version = "v1")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('CATALOG_MANAGER')")
     public void post(@Valid @RequestBody ProductDto.PostProductDto dto) {
         productService.save(dto);
     }
